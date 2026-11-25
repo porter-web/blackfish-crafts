@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackfish Crafts — Laser cut &amp; engraved goods, Anacortes, WA</title>
+<meta name="description" content="Custom laser cut and engraved awards, signs, gifts and home goods, made in Anacortes, Washington. Request a quote.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;800&family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #8CB1C3;
+    --blue-pale: #DCE7EC;
+    --slate: #3F616B;
+    --charcoal: #32312D;
+    --paper: #F3F1EC;
+    --sand: #E4E0D6;
+    --muted: #4A4943;
+    --line: #DEDAD1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--charcoal); font-family: Archivo, system-ui, sans-serif; }
+  a { color: var(--slate); }
+  a:hover { color: var(--charcoal); }
+  img { max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow { margin: 0 0 12px; font-stretch: 125%; font-weight: 700; letter-spacing: .18em; font-size: 13px; color: var(--slate); text-transform: uppercase; }
+  h1, h2, h3 { font-family: "Roboto Slab", serif; }
+  h2 { margin: 0 0 40px; font-weight: 800; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 999px; font-weight: 800; font-size: 17px; padding: 16px 28px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-dark { background: var(--charcoal); color: var(--paper); }
+  .btn-dark:hover { background: #1f1e1b; color: var(--paper); }
+  .btn-outline { border: 2px solid var(--charcoal); color: var(--charcoal); padding: 14px 26px; font-weight: 700; }
+  .placeholder { background: var(--blue-pale); color: var(--slate); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-align: center; padding: 12px; }
+
+  /* Header */
+  header { background: var(--charcoal); color: var(--paper); }
+  header .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--paper); }
+  .brand:hover { color: var(--paper); }
+  .brand span { font-stretch: 125%; font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; }
+  nav a { color: var(--paper); text-decoration: none; }
+  nav a:hover { color: var(--blue); }
+  nav a.nav-cta { background: var(--blue); color: var(--charcoal); padding: 12px 20px; border-radius: 999px; font-weight: 800; }
+  nav a.nav-cta:hover { background: #a3c2d1; color: var(--charcoal); }
+
+  /* Hero */
+  .hero { background: var(--blue); }
+  .hero .wrap { padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+  .hero-text { flex: 999 1 520px; min-width: 0; }
+  .hero-text .eyebrow { color: var(--charcoal); }
+  .hero h1 { margin: 0; font-weight: 800; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; }
+  .hero p.lead { margin: 24px 0 0; font-size: 20px; line-height: 1.55; max-width: 560px; color: #26251F; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .hero-logo { flex: 1 1 300px; display: flex; justify-content: center; }
+  .hero-logo img { width: 100%; max-width: 400px; height: auto; }
+
+  section.block { padding-top: 96px; padding-bottom: 72px; }
+
+  /* Categories */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .card .placeholder { height: 180px; }
+  .card div.body { padding: 22px 22px 26px; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; }
+  .card p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .materials { margin: 28px 0 0; font-size: 16px; color: var(--muted); }
+
+  /* How it works */
+  .how { background: var(--charcoal); color: var(--paper); }
+  .how .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .how .eyebrow { color: var(--blue); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; }
+  .steps li { border-top: 3px solid var(--blue); padding-top: 20px; }
+  .steps .num { font-family: "Roboto Slab", serif; font-weight: 800; font-size: 40px; color: var(--blue); }
+  .steps h3 { margin: 8px 0; font-family: Archivo, sans-serif; font-size: 20px; font-weight: 800; }
+  .steps p { margin: 0; font-size: 16px; line-height: 1.55; color: #D8D5CC; }
+
+  /* Work */
+  .work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px; }
+  .work-head h2 { margin: 0; }
+  .work-head a { font-weight: 700; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .gallery figure { margin: 0; }
+  .gallery .placeholder { aspect-ratio: 4 / 3; border-radius: 12px; }
+  .gallery figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+  /* Quote */
+  .quote { background: var(--sand); }
+  .quote .wrap { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .quote-intro { flex: 1 1 300px; }
+  .quote-intro h2 { margin-bottom: 20px; }
+  .quote-intro p { margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: #3B3A35; }
+  .contact { font-size: 16px; line-height: 1.8; }
+  .quote-box { flex: 999 1 560px; min-width: 0; background: #fff; border-radius: 16px; padding: 36px; }
+  form { display: flex; flex-direction: column; gap: 22px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-weight: 800; font-size: 15px; margin-bottom: 10px; padding: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills label { position: relative; }
+  .pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pills span { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; border: 2px solid #9C9A93; background: #fff; color: var(--charcoal); }
+  .pills input:checked + span { background: var(--charcoal); border-color: var(--charcoal); color: var(--paper); }
+  .pills input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .grid-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px; }
+  .field .hint { font-weight: 400; font-size: 14px; color: #5A5952; }
+  input, select, textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--charcoal); background: #fff; border: 1.5px solid #9C9A93; border-radius: 8px; padding: 12px 14px; width: 100%; }
+  input[type=file] { background: var(--paper); border-style: dashed; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--blue); border-color: var(--slate); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form-error { color: #9B2C1F; font-weight: 700; margin: 0; }
+  .thanks { padding: 48px 8px; text-align: center; }
+  .thanks h3 { margin: 0 0 12px; font-size: 30px; }
+  .thanks p { margin: 0 0 24px; font-size: 17px; color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  footer { background: var(--charcoal); color: #D8D5CC; }
+  footer .wrap { padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; font-size: 15px; }
+  footer .brand-name { font-stretch: 125%; font-weight: 800; letter-spacing: .14em; color: var(--paper); }
+  footer a { color: #D8D5CC; }
+  footer a:hover { color: var(--paper); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .quote-box { padding: 24px; }
+    nav { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <img src="/images/logo-badge.png" alt="" width="56" height="51">
+      <span>BLACKFISH CRAFTS</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#make">What we make</a>
+      <a href="#how">How it works</a>
+      <a href="#work">Recent work</a>
+      <a href="#quote" class="nav-cta">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Laser cut &amp; engraved · Anacortes, WA</p>
+      <h1>Custom pieces, cut in wood, acrylic and metal.</h1>
+      <p class="lead">Awards for your event, signs for your business, gifts with a name on them. Tell us what you have in mind and we'll send a price and a proof.</p>
+      <div class="hero-actions">
+        <a href="#quote" class="btn btn-dark">Request a quote</a>
+        <a href="#work" class="btn btn-outline">See recent work</a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <img src="/images/logo-badge.png" alt="Blackfish Crafts logo" width="400" height="362">
+    </div>
+  </div>
+</section>
+
+<section id="make" class="wrap block">
+  <p class="eyebrow">What we make</p>
+  <h2>Made to order, one or a thousand.</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="placeholder">[PHOTO: AGE-GROUP AWARDS]</div>
+      <div class="body">
+        <h3>Event awards</h3>
+        <p>Finisher medals, age-group awards and trophies for races and tournaments, with your logo and results.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="placeholder">[PHOTO: SHOP SIGN]</div>
+      <div class="body">
+        <h3>Signs</h3>
+        <p>Storefront, wayfinding and event signage, layered or engraved, for indoors or out.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="placeholder">[PHOTO: ENGRAVED BOARD]</div>
+      <div class="body">
+        <h3>Personalized gifts</h3>
+        <p>Cutting boards, coasters, ornaments and keepsakes engraved with names, dates or your own artwork.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="placeholder">[PHOTO: PNW COASTER SET]</div>
+      <div class="body">
+        <h3>Home goods</h3>
+        <p>Pacific Northwest designs for the house: wall pieces, trivets and small goods.</p>
+      </div>
+    </article>
+  </div>
+  <p class="materials">Materials: hardwoods and plywood, cast acrylic, leather, slate, anodized aluminum and coated stainless.</p>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From idea to finished piece in four steps.</h2>
+    <ol class="steps">
+      <li><div class="num">01</div><h3>Send your request</h3><p>Use the form below. Rough ideas and sketches are welcome.</p></li>
+      <li><div class="num">02</div><h3>Get a price and proof</h3><p>We quote the job and send a digital proof of the design.</p></li>
+      <li><div class="num">03</div><h3>Approve it</h3><p>Ask for changes until it looks right. Nothing is cut before you approve.</p></li>
+      <li><div class="num">04</div><h3>Pick up or ship</h3><p>Pick up in Anacortes or we ship it to you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" class="wrap block">
+  <div class="work-head">
+    <div>
+      <p class="eyebrow">Recent work</p>
+      <h2>A few things off the laser.</h2>
+    </div>
+    <a href="#quote">Have something similar in mind? →</a>
+  </div>
+  <div class="gallery">
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. race age-group awards]</figcaption></figure>
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. café menu board]</figcaption></figure>
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. wedding sign]</figcaption></figure>
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. engraved cutting board]</figcaption></figure>
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. holiday ornaments]</figcaption></figure>
+    <figure><div class="placeholder">[PHOTO]</div><figcaption>[PROJECT — e.g. company gifts]</figcaption></figure>
+  </div>
+</section>
+
+<section id="quote" class="quote">
+  <div class="wrap">
+    <div class="quote-intro">
+      <p class="eyebrow">Request a quote</p>
+      <h2>Tell us about your project.</h2>
+      <p>We reply within [X] business days with a price, a timeline and, for custom designs, a proof to approve before anything is cut.</p>
+      <div class="contact">
+        <div><strong>Email:</strong> [YOUR EMAIL]</div>
+        <div><strong>Pickup:</strong> Anacortes, WA, by appointment</div>
+        <div><strong>Shipping:</strong> [SHIPPING DETAILS]</div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="thanks" id="thanks" hidden>
+        <h3>Thanks — request received.</h3>
+        <p>We'll be in touch with a price and proof.</p>
+        <button type="button" class="btn btn-outline" id="again">Send another request</button>
+      </div>
+
+      <form id="quote-form" action="/api/quote" method="post" enctype="multipart/form-data">
+        <fieldset>
+          <legend>What kind of project?</legend>
+          <div class="pills">
+            <label><input type="radio" name="project_type" value="Event awards" checked><span>Event awards</span></label>
+            <label><input type="radio" name="project_type" value="Signs"><span>Signs</span></label>
+            <label><input type="radio" name="project_type" value="Personalized gifts"><span>Personalized gifts</span></label>
+            <label><input type="radio" name="project_type" value="Home goods"><span>Home goods</span></label>
+            <label><input type="radio" name="project_type" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <div class="grid-fields">
+          <label class="field">Name<input type="text" name="name" autocomplete="name" required maxlength="200"></label>
+          <label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+          <label class="field">Organization or event (optional)<input type="text" name="organization" maxlength="200"></label>
+          <label class="field">Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="50"></label>
+          <label class="field">Quantity<input type="number" name="quantity" min="1" placeholder="e.g. 50"></label>
+          <label class="field">Needed by<input type="date" name="needed_by"></label>
+        </div>
+
+        <label class="field">Material
+          <select name="material">
+            <option>Not sure yet — suggest one</option>
+            <option>Wood</option>
+            <option>Acrylic</option>
+            <option>Metal</option>
+            <option>Leather</option>
+            <option>Slate</option>
+          </select>
+        </label>
+
+        <label class="field">Describe what you'd like
+          <textarea name="description" rows="5" required maxlength="5000" placeholder="Size, wording, colors, how it will be used…"></textarea>
+        </label>
+
+        <label class="field">Artwork or logo (optional)
+          <input type="file" name="artwork" accept=".svg,.ai,.pdf,.eps,.dxf,.png,.jpg,.jpeg">
+          <span class="hint">Vector files (SVG, AI, PDF) cut cleanest. PNG or JPG is fine to start. Up to 10 MB.</span>
+        </label>
+
+        <!-- Spam trap: people never see or fill this field. -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div><button type="submit" class="btn btn-dark" id="submit-btn">Send request</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="/images/logo-badge.png" alt="" width="64" height="58">
+      <div>
+        <div class="brand-name">BLACKFISH CRAFTS LLC</div>
+        <div>Anacortes, Washington</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#make">What we make</a>
+      <a href="#quote">Request a quote</a>
+      <span>[INSTAGRAM]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('quote-form');
+    var thanks = document.getElementById('thanks');
+    var errorBox = document.getElementById('form-error');
+    var submitBtn = document.getElementById('submit-btn');
+    var MAX_FILE = 10 * 1024 * 1024;
+
+    function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
+      var file = form.artwork.files[0];
+      if (file && file.size > MAX_FILE) { showError('That file is over 10 MB. Please attach a smaller file or send it by email.'); return; }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (r) {
+          if (!r.ok || !r.data.ok) { throw new Error(r.data.error || 'send failed'); }
+          form.reset();
+          form.hidden = true;
+          thanks.hidden = false;
+        })
+        .catch(function () { showError("Sorry, your request didn't go through. Please try again, or email us at [YOUR EMAIL]."); })
+        .finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send request'; });
+    });
+
+    document.getElementById('again').addEventListener('click', function () {
+      thanks.hidden = true;
+      form.hidden = false;
+    });
+  })();
+</script>
+</body>
+</html>

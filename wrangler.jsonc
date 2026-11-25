@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blackfish-crafts",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+
+  // The website's files. Anything in /public is served as-is.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // Lets the quote form send email through Cloudflare Email Service.
+  "send_email": [{ "name": "EMAIL" }],
+
+  "vars": {
+    // Where quote requests are delivered. On the free plan this must be a
+    // verified destination address in your Cloudflare account.
+    "QUOTE_TO": "REPLACE_WITH_YOUR_EMAIL",
+    // The "from" address. Must be on a domain set up for Cloudflare Email Sending.
+    "QUOTE_FROM": "quotes@REPLACE_WITH_YOUR_DOMAIN"
+  }
+}
