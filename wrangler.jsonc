@@ -18,6 +18,6 @@
     // verified destination address in your Cloudflare account.
     "QUOTE_TO": "porter@blackfishventuresllc.com",
     // The "from" address. Must be on a domain set up for Cloudflare Email Sending.
-    "QUOTE_FROM": "quotes@REPLACE_WITH_YOUR_DOMAIN"
+    "QUOTE_FROM": "quotes@blackfishcrafts.com"
   }
 }
