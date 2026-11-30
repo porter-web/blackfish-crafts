@@ -338,22 +338,22 @@
     var submitBtn = document.getElementById('submit-btn');
     var MAX_FILE = 10 * 1024 * 1024;
 
-    // Cloudflare Turnstile site key (public). Leave empty to turn the widget off.
-    var TURNSTILE_SITE_KEY = '';
+    // Cloudflare Turnstile site key (public) and the action the server expects.
+    var TURNSTILE_SITE_KEY = '0x4AAAAAAGZx_X8Hp2c4RJuC';
+    var TURNSTILE_ACTION = 'quote';
     var widgetId = null;
 
     function stamp() { document.getElementById('started').value = String(Date.now()); }
     stamp();
 
-    if (TURNSTILE_SITE_KEY) {
-      window.onTurnstileLoad = function () {
-        widgetId = window.turnstile.render('#turnstile-box', { sitekey: TURNSTILE_SITE_KEY });
-      };
-      var s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
-      s.async = true;
-      document.head.appendChild(s);
-    }
+    window.onTurnstileLoad = function () {
+      widgetId = window.turnstile.render('#turnstile-box', { sitekey: TURNSTILE_SITE_KEY, action: TURNSTILE_ACTION });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
     function resetTurnstile() { if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId); }
 
     function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }

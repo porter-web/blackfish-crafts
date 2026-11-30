@@ -19,14 +19,16 @@
   ],
 
   // Turnstile: the secret key is NOT stored here (this repository is public).
-  // Add it in Cloudflare as a secret named TURNSTILE_SECRET; the form starts
-  // requiring Turnstile as soon as it exists.
+  // Add it in Cloudflare as a secret named TURNSTILE_SECRET. The quote form
+  // rejects every submission until that secret exists.
 
   "vars": {
     // Where quote requests are delivered. On the free plan this must be a
     // verified destination address in your Cloudflare account.
     "QUOTE_TO": "porter@blackfishventuresllc.com",
     // The "from" address. Must be on a domain set up for Cloudflare Email Sending.
-    "QUOTE_FROM": "quotes@blackfishcrafts.com"
+    "QUOTE_FROM": "quotes@blackfishcrafts.com",
+    // Hostnames a Turnstile token may come from (production only).
+    "TURNSTILE_HOSTNAMES": "blackfishcrafts.com,www.blackfishcrafts.com"
   }
 }

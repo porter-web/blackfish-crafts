@@ -22,20 +22,34 @@ function field(form, name, max = 500) {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
-// Checks the Cloudflare Turnstile token sent with the form.
-async function turnstileOk(token, ip, secret) {
-  if (!token) return false;
-  const body = new FormData();
-  body.append('secret', secret);
-  body.append('response', token);
-  if (ip) body.append('remoteip', ip);
+// Cloudflare Turnstile. The browser sends a token; only this server checks it
+// with Cloudflare. Any failure (missing secret, timeout, wrong action or
+// hostname) rejects the submission.
+const TURNSTILE_ACTION = 'quote';
+
+async function verifyTurnstile(token, ip, env) {
+  if (!env.TURNSTILE_SECRET) {
+    console.error('TURNSTILE_SECRET is not set; rejecting quote submissions.');
+    return false;
+  }
+  const hostnames = new Set(String(env.TURNSTILE_HOSTNAMES || '').split(',').map((h) => h.trim()).filter(Boolean));
+  if (hostnames.size === 0) return false;
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return false;
+
+  let result;
   try {
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-    const data = await res.json();
-    return data.success === true;
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    });
+    if (!res.ok) return false;
+    result = await res.json();
   } catch {
     return false;
   }
+  return result.success === true && result.action === TURNSTILE_ACTION && hostnames.has(result.hostname);
 }
 
 function countLinks(text) {
@@ -73,10 +87,10 @@ async function handleQuote(request, env) {
   const elapsed = Date.now() - started;
   if (!started || elapsed < 4000 || elapsed > 2 * 24 * 3600 * 1000) return json({ ok: true });
 
-  // 4. Cloudflare Turnstile. Turns on automatically once TURNSTILE_SECRET is set.
-  if (env.TURNSTILE_SECRET) {
-    const ok = await turnstileOk(field(form, 'cf-turnstile-response', 4096), ip, env.TURNSTILE_SECRET);
-    if (!ok) return json({ ok: false, error: 'Spam check failed. Please reload the page and try again.' }, 403);
+  // 4. Cloudflare Turnstile (required).
+  const token = form.get('cf-turnstile-response');
+  if (!(await verifyTurnstile(token, ip, env))) {
+    return json({ ok: false, error: 'Spam check failed. Please complete the check above the Send button and try again.' }, 403);
   }
 
   const q = {
