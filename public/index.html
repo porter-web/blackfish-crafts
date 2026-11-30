@@ -302,6 +302,9 @@
           <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
 
+        <input type="hidden" name="started" id="started">
+        <div id="turnstile-box"></div>
+
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <div><button type="submit" class="btn btn-dark" id="submit-btn">Send request</button></div>
       </form>
@@ -335,6 +338,24 @@
     var submitBtn = document.getElementById('submit-btn');
     var MAX_FILE = 10 * 1024 * 1024;
 
+    // Cloudflare Turnstile site key (public). Leave empty to turn the widget off.
+    var TURNSTILE_SITE_KEY = '';
+    var widgetId = null;
+
+    function stamp() { document.getElementById('started').value = String(Date.now()); }
+    stamp();
+
+    if (TURNSTILE_SITE_KEY) {
+      window.onTurnstileLoad = function () {
+        widgetId = window.turnstile.render('#turnstile-box', { sitekey: TURNSTILE_SITE_KEY });
+      };
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    function resetTurnstile() { if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId); }
+
     function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
 
     form.addEventListener('submit', function (e) {
@@ -347,12 +368,21 @@
       fetch(form.action, { method: 'POST', body: new FormData(form) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
         .then(function (r) {
-          if (!r.ok || !r.data.ok) { throw new Error(r.data.error || 'send failed'); }
+          if (!r.ok || !r.data.ok) {
+            var err = new Error('send failed');
+            if (r.data.error && /^(Too many|Please remove|Spam check)/.test(r.data.error)) err.userMessage = r.data.error;
+            throw err;
+          }
           form.reset();
+          stamp();
+          resetTurnstile();
           form.hidden = true;
           thanks.hidden = false;
         })
-        .catch(function () { showError("Sorry, your request didn't go through. Please try again, or email us at [YOUR EMAIL]."); })
+        .catch(function (err) {
+          resetTurnstile();
+          showError(err.userMessage || "Sorry, your request didn't go through. Please try again, or email us at [YOUR EMAIL].");
+        })
         .finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send request'; });
     });
 
